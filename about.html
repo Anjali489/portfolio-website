@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me - Anjali Sharma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #000021;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav {
+      background: rgb(18, 18, 62);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #9999e2;
+    }
+
+    .about-container {
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+    }
+
+    .section-box {
+      margin-bottom: 40px;
+      background-color: #1e2167;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 8px rgba(255, 255, 255, 0.1);
+    }
+
+    .resume-section {
+      text-align: left;
+    }
+
+    .resume-link {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 28px;
+      background-color: #f1c40f;
+      color: #000;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+
+    .resume-link:hover {
+      background-color: #d4ac0d;
+      transform: translateY(-2px);
+    }
+
+
+    .section-box h2 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      color: #f1c40f;
+    }
+
+    .section-box p,
+    .section-box ul {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    ul li {
+      margin-left: 20px;
+      list-style-type: disc;
+    }
+
+    footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 20px;
+      background-color: #555561;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+      }
+
+      nav ul {
+        flex-direction: column;
+        margin-top: 15px;
+      }
+
+      .section-box {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="logo">Anjali Sharma</div>
+    <ul>
+      <li><a href="p2.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="experience.html">Work Experience</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="about-container">
+    <h1>About Me</h1>
+
+    <div class="section-box">
+      <h2>Who I Am</h2>
+      <p>Hello! I'm Anjali Sharma, a Computer Science Engineering student with hands-on experience in frontend web
+        development and Python programming. I have worked on multiple web projects and beginner-level machine learning
+        models, and I am actively expanding my skills in data science and AI to solve real-world problems efficiently.
+      </p>
+    </div>
+
+    <div class="section-box">
+      <h2> Education</h2>
+      <ul>
+        <li><strong>B.Tech in Computer Science & Engineering</strong> – ICFAI University, Jaipur (2023 - 2027)</li>
+        <li><strong>Class 12th (Science + Math)</strong> – [Saint Lawrence Public Senior Secondary School], [Jaipur], –
+          Passed in 2022</li>
+        <li><strong>Class 10th</strong> – [The Visionaries Public Senior Secondary School], [Jamdoli], – Passed in 2020
+        </li>
+      </ul>
+    </div>
+    <div class="section-box resume-section">
+      <h2>Resume</h2>
+      <p>
+        For a detailed overview of my academic background, technical skills,
+        and project experience, you can view or download my resume below.
+      </p>
+
+      <a href="ANJALI_CV.pdf" target="_blank" class="resume-link">
+        View / Download Resume
+      </a>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Anjali Sharma | All Rights Reserved</p>
+  </footer>
+</body>
+
+</html>

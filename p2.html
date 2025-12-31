@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anjali Sharma - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: rgb(0, 0, 33);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 90px;
+            background-color: rgb(18, 18, 62);
+            position: relative;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        nav ul li {
+            list-style: none;
+            margin: 0 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+        }
+
+        nav ul li a:hover {
+            color: rgb(153, 153, 226);
+            font-size: 1.1rem;
+        }
+
+        .left {
+            font-size: 2.5rem;
+            z-index: 2;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 2;
+        }
+
+        .hamburger span {
+            height: 3px;
+            width: 25px;
+            background-color: white;
+            margin-bottom: 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        .firstSection {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 60px 0;
+            min-height: 60vh;
+        }
+
+        .leftSection {
+            font-size: 2.5rem;
+        }
+
+        .btn {
+            padding: 12px;
+            background-color: #1e2167;
+            color: white;
+            border: 2px solid white;
+            border-radius: 3px;
+            font-size: 20px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+
+        .rightSection img {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .skills-section {
+            max-width: 80vw;
+            margin: auto;
+            text-align: center;
+            padding: 50px 0;
+        }
+
+        .skills-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: #1e2167;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+            min-height: 180px;
+            box-shadow: 0px 4px 8px rgba(153, 149, 172, 0.2);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-25px);
+        }
+
+        .secondSection,
+        .certifications {
+            max-width: 80vw;
+            margin: auto;
+            text-align: center;
+            min-height: 40vh;
+            padding-bottom: 50px;
+        }
+
+        .certifications p {
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+
+        .Projects {
+            max-width: 80vw;
+            margin: auto;
+            padding-bottom: 60px;
+            text-align: center;
+        }
+
+        .Projects h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .project-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .project-card {
+            width: 300px;
+            height: 200px;
+            margin: 20px;
+            display: inline-block;
+        }
+
+        .project-content {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .project-card:hover .project-content {
+            transform: rotateY(180deg);
+        }
+
+        .project-front,
+        .project-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: #1e2167;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .project-back {
+            transform: rotateY(180deg);
+            background: #2a2e7a;
+        }
+
+        a {
+            color: blanchedalmond;
+            text-decoration: none;
+        }
+
+        .footer {
+            background: #555561;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        a:hover {
+            color: blue;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                justify-content: space-between;
+                padding: 0 20px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                position: absolute;
+                top: 90px;
+                left: 0;
+                width: 100%;
+                background-color: rgb(18, 18, 62);
+                transform: translateX(100%);
+                padding: 20px 0;
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            }
+
+            nav ul.active {
+                transform: translateX(0);
+            }
+
+            nav ul li {
+                margin: 15px 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .left {
+                font-size: 1.2rem;
+            }
+
+            .firstSection {
+                flex-direction: column-reverse;
+                text-align: center;
+                margin: 30px 0;
+            }
+
+            .leftSection {
+                font-size: 2rem;
+                margin-top: 20px;
+            }
+
+            .rightSection img {
+                max-width: 300px;
+            }
+
+            .skills-section,
+            .secondSection,
+            .certifications,
+            .Projects {
+                max-width: 90vw;
+                padding: 30px 0;
+            }
+
+            .skills-section h1,
+            .Projects h1 {
+                font-size: 2rem;
+            }
+
+            .project-card {
+                width: 250px;
+                height: 180px;
+                margin: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .leftSection {
+                font-size: 1.5rem;
+            }
+
+            .btn {
+                padding: 10px;
+                font-size: 16px;
+                margin: 8px 3px;
+            }
+
+            .skills-section h1,
+            .certifications h1,
+            .Projects h1 {
+                font-size: 1.8rem;
+            }
+
+            .skill-card {
+                width: 90%;
+                min-height: auto;
+            }
+
+            .project-card {
+                width: 90%;
+                height: 160px;
+                margin: 10px 0;
+            }
+
+            .project-front,
+            .project-back {
+                font-size: 1.2rem;
+            }
+
+            .certifications p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="left">Anjali's Portfolio</div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul id="navLinks">
+                <li><a href="p2.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="experience.html">Work Experience</a></li>
+                <li><a href="contact.html">Contact Me</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="firstSection">
+            <div class="leftSection">
+                Hey! I am <span class="purple">Anjali Sharma</span>
+                <div>And I am a</div>
+                <span id="element"></span>
+                <div>
+                    <a href="https://github.com/Anjali489" target="_blank">
+                        <button class="btn">Visit My GitHub</button></a>
+                    <a href="https://www.linkedin.com/in/anjali-sharma-611a76316"><button class="btn">LinkedIn
+                            Profile</button></a>
+                            
+                </div>
+            </div>
+            <div class="rightSection">
+                <img src="pf.jpeg" alt="Profile Image">
+            </div>
+        </section>
+
+        <section class="skills-section">
+            <h1>My Skills</h1>
+            <div class="skills-container">
+                <div class="skill-card">
+                    <h2>Web Development</h2>
+                    <p>Proficient in HTML, CSS, JavaScript for building dynamic and responsive web applications.</p>
+                </div>
+                <div class="skill-card">
+                    <h2>Programming Languages</h2>
+                    <p>Skilled in Python(ML Enthusiast),C++, Java, Dart with experience in writing clean, efficient, and
+                        scalable
+                        code.</p>
+                </div>
+                <div class="skill-card">
+                    <h2>Databases</h2>
+                    <p>Experienced with MySQL for managing structured and unstructured data.</p>
+                </div>
+                <div class="skill-card">
+                    <h2>Technical Tools</h2>
+                    <p>
+                        Hands-on experience with Git & GitHub for version control, VS Code for development,
+                        Vercel for deploying web applications, and Cisco Packet Tracer for basic networking simulations.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+
+        <section class="Projects" id="projects">
+            <h1>My Projects</h1>
+            <div class="project-card">
+                <div class="project-content">
+                    <div class="project-front">Project 1</div>
+                    <div class="project-back">
+                        <a href="https://github.com/Anjali489/Facial_Identification.git" target="_blank"
+                            style="color: inherit; text-decoration: none; display: block; width: 100%; height: 100%;">
+                            Facial Identification
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-content">
+                    <div class="project-front">Project 2</div>
+                    <div class="project-back">
+                        <a href="https://github.com/Anjali489/snake_gesture_game.git" target="_blank"
+                            style="color: inherit; text-decoration: none; display: block; width: 100%; height: 100%;">
+                            Snake_Gesture_game
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <div class="project-front">Project 3</div>
+                    <div class="project-back">
+                        <a href="https://github.com/Anjali489/DigitalWatch.git" target="_blank"
+                            style="color: inherit; text-decoration: none; display: block; width: 100%; height: 100%;">
+                            Digital_Watch
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <div class="project-front">Project 4</div>
+                    <div class="project-back">
+                        <a href="https://github.com/Anjali489/Count_No._Of_Faces.git" target="_blank"
+                            style="color: inherit; text-decoration: none; display: block; width: 100%; height: 100%;">
+                            Count_No._Of_Faces
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-content">
+                    <div class="project-front">Project 5</div>
+                    <div class="project-back">
+                        <a href="https://github.com/Anjali489/spamDetection.git" target="_blank"
+                            style="color: inherit; text-decoration: none; display: block; width: 100%; height: 100%;">
+                            Spam Detection
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-content">
+                    <div class="project-front">Project 6</div>
+                    <div class="project-back">
+                        <a href="https://github.com/Anjali489/CODEAX.com.git" target="_blank"
+                            style="color: inherit; text-decoration: none; display: block; width: 100%; height: 100%;">
+                            Personal Website
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <p><i class="fa-solid fa-envelope"></i> <a href="https://www.gmail.com/">anjalisharma72607@gmail.com</a></p>
+        <p>&copy; 2025 Anjali Sharma | All Rights Reserved</p>
+    </footer>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script>
+        var typed = new Typed('#element', {
+            strings: [' STUDENT', ' Frontend Developer ', ' Web Designer.'],
+            typeSpeed: 50,
+        });
+
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
